@@ -1,5 +1,7 @@
 # Diane — Fashion Landing (TailwindCSS)
 
+[Lien projet :](https://mrfox17000.github.io/tailwind-diane-landing/)
+
 Landing page **responsive** pour la marque de vêtements **Diane**.  
 Construite en **HTML5 + TailwindCSS**, avec **Montserrat** (Google Fonts) et **Font Awesome** pour les icônes.
 
