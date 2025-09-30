@@ -6,7 +6,7 @@
     "start": "npx @tailwindcss/cli -i ./src/style.css -o ./src/output.css --watch",
     "build:css": "npx @tailwindcss/cli -i ./src/style.css -o ./dist/styles.css --minify",
     "prepare:dist": "mkdir -p dist && cp index.html dist/ && cp -r src/assets dist/assets",
-    "fix:index": "node -e \"const fs=require('fs');let s=fs.readFileSync('dist/index.html','utf8');s=s.replace(/href=[\\\"']\\\\.\\\\/output\\\\.css[\\\"']/,'href=\\\\\"./styles.css\\\\\"');fs.writeFileSync('dist/index.html',s)",
+    "fix:index": "node scripts/fix-index.mjs",
     "build": "npm run build:css && npm run prepare:dist && npm run fix:index"
   },
   "keywords": [],
