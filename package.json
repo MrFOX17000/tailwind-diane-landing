@@ -1,0 +1,23 @@
+{
+  "name": "tailwind",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "npx @tailwindcss/cli -i ./src/style.css -o ./src/output.css --watch",
+    "build:css": "npx @tailwindcss/cli -i ./src/style.css -o ./dist/styles.css --minify",
+    "prepare:dist": "mkdir -p dist && cp index.html dist/ && cp -r src/assets dist/assets",
+    "fix:index": "node -e \"const fs=require('fs');let s=fs.readFileSync('dist/index.html','utf8');s=s.replace(/href=[\\\"']\\\\.\\\\/output\\\\.css[\\\"']/,'href=\\\\\"./styles.css\\\\\"');fs.writeFileSync('dist/index.html',s)",
+    "build": "npm run build:css && npm run prepare:dist && npm run fix:index"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "description": "",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.0.0",
+    "prettier": "^3.4.2",
+    "prettier-plugin-tailwindcss": "^0.6.11",
+    "tailwindcss": "^4.0.0"
+  }
+}
